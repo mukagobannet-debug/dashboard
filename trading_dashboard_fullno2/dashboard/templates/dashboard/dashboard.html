@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Trading Dashboard</title>
+</head>
+<body>
+<h1>Balance: {{ account.current_balance }}</h1>
+
+<h2>Add Trade</h2>
+<form method="post" action="/add-trade/">
+{% csrf_token %}
+<input name="symbol" placeholder="Symbol"><br>
+<select name="trade_type">
+<option value="LONG">Long</option>
+<option value="SHORT">Short</option>
+</select><br>
+<input name="entry_price" placeholder="Entry"><br>
+<input name="exit_price" placeholder="Exit"><br>
+<input name="quantity" placeholder="Qty"><br>
+<button type="submit">Add</button>
+</form>
+
+<h2>Trades</h2>
+{% for t in trades %}
+<p>{{ t.symbol }} - {{ t.pnl }}</p>
+{% endfor %}
+</body>
+</html>
